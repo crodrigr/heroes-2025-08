@@ -1,0 +1,20 @@
+<h1>Buscando: <small>{{ termino }}</small></h1>
+<hr>
+
+<!-- Mostrar alerta si no hay resultados -->
+<div class="row animated fadeIn fast" *ngIf="heroes.length === 0">
+  <div class="col-md-12">
+    <div class="alert alert-info" role="alert">
+      No existen resultados con el término: {{ termino }}
+    </div>
+  </div>
+</div>
+
+<!-- Mostrar tarjetas de héroes encontrados -->
+<div class="card-columns">
+  <app-heroe-tarjeta
+    *ngFor="let foo of heroes; let i = index"
+    [heroe]="foo"
+    [index]="foo.idx || i">
+  </app-heroe-tarjeta>
+</div>
